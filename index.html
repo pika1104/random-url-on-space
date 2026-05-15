@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>スペースキーでURLがランダムに変わるサイト</title>
+  <style>
+    body {text-align:center; margin-top:100px; font-size:2em;}
+  </style>
+</head>
+<body>
+  <div>スペースキーを押してください！</div>
+  <script>
+    // 変えたいURLの一覧をここに追加
+    const urls = [
+      "https://www.google.com",
+      "https://www.yahoo.co.jp",
+      "https://github.com",
+      "https://twitter.com",
+      "https://example.com"
+    ];
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === "Space") {
+        // ランダムにひとつ抽出
+        const url = urls[Math.floor(Math.random() * urls.length)];
+        window.location.href = url;
+      }
+    });
+  </script>
+</body>
+</html>
